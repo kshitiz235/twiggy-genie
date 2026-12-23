@@ -1,0 +1,10 @@
+fastapi==0.168.4          # web framework
+uvicorn==0.58.0           # server that runs FastAPI
+sqlalchemy==2.1.10        # maps Python classes to database tables
+psycopg[binary]==3.3.11   # Postgres driver
+pydantic-settings         # typed settings from environment variables
+pyjwt==2.15.1             # signed login tokens
+argon2-cffi==25.1.0       # password hashing
+mcp==2.4.1                # official MCP SDK
+httpx                     # HTTP client, also used by tests
+pytest==9.2.0             # test runner
