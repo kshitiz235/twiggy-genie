@@ -1,0 +1,22 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Local database
+*.db
+
+# Frontend
+node_modules/
+dist/
+
+# Personal study notes
+/memory.md
+/learning-notes.md
+/interview-notes.md
+desktop.ini
