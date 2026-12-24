@@ -40,7 +40,9 @@ backend/app/models.py            tables
 backend/app/seed.py              dataset loader
 backend/app/security.py          passwords and tokens
 backend/app/services/profile.py  users, cities, allergen normalising
+backend/app/services/errors.py   errors a caller can show to the user
 backend/app/services/rules.py    diet and allergen checks (pure functions)
+backend/app/services/travel.py   distance and delivery time
 backend/app/services/catalog.py  search, menus, ETA
 backend/app/services/cart.py     cart edits
 backend/app/services/orders.py   preview, place, track, cancel
@@ -74,7 +76,7 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
 **Interfaces:** Produces `hash_password`, `verify_password`, `create_token(user_id: int) -> str`,
 `read_token(token: str) -> int | None`; `normalise_allergens(words: list[str]) -> list[str]`;
 `why_blocked(user: User, dish: Dish) -> str | None`; `eta_minutes(prep: int, km: float) -> int`;
-`search(session, user, SearchFilters) -> list[RestaurantResult]`; `ServiceError(code: str, message: str)`.
+`search(session, user, SearchFilters) -> SearchResults`; `menu(session, user, restaurant_id) -> Menu`; `ServiceError(code: str, message: str)`.
 
 - [ ] Rules tests: `normalise_allergens(["Milk", "nuts"]) == ["dairy", "peanut", "tree_nut"]`; veg user blocked from egg;
   jain user blocked from a non-jain veg dish; eggetarian allowed egg and blocked from nonveg; user with "fish" blocked
@@ -111,6 +113,7 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
   call; ₹2,000 exactly is not asked; over budget behaves the same with `"over_budget"`
 - [ ] Race test: two threads, one confirmation id, exactly one order. Claim it with a conditional
   `UPDATE ... WHERE used_at IS NULL` and check the row count
+- [ ] Safety-net test: inserting a second order with the same `confirmation_id` directly is refused by the database
 - [ ] Lifecycle tests: each status at its time boundary; cancel works in ACCEPTED and is refused in PREPARING
 - [ ] Implement, PASS, commit
 
@@ -131,6 +134,8 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
 
 **Interfaces:** Produces `POST /api/chat`, streaming events `text`, `tool_call`, `tool_result`, `cart`, `order_status`, `done`.
 
+- [ ] Ask-or-act tests: "something nice" and "make it two" with an empty cart record something missing and ask one question;
+  "a dessert under 150" records nothing missing and searches
 - [ ] Tests with a scripted fake model: `place_order` before a yes is blocked in code; "yes" with no preview shown is
   blocked; "make it two" keeps the conversation; the loop stops after 12 tool calls
 - [ ] Build login, profile, chat with tool trace, live cart and order tracking; check at phone and desktop widths

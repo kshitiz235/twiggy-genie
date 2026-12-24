@@ -21,6 +21,9 @@ every time: right diet, no allergens, within budget, never ordered without their
 | Three services (API, MCP, agent) | Closer to a large company's layout, but more deployments, network hops and failure points in 4 days | Rejected |
 | Next.js with the TypeScript MCP SDK | One language throughout, but a stack the author knows less well and must defend in an interview | Rejected |
 
+A fuller rival, Design B, was written on 2026-12-24 and compared in [design-b.md](design-b.md). Design A was kept, with two of
+B's ideas added: the unique confirmation id and the visible ask-or-act record.
+
 ## Shape
 
 ```
@@ -46,6 +49,7 @@ Genie is an ordinary MCP client. It has no private route to the database, so it 
 5. **One restaurant per cart.** Adding from another returns an error; the cart is never silently cleared.
 6. **Confirmation id.** `preview_order` creates it. It is random, lasts 10 minutes, works once, and is bound to one
    user and one exact cart (a hash of its items, quantities, prices and address). Any cart change makes it invalid.
+   `orders.confirmation_id` is also unique, so the database refuses a second order even if the code has a bug.
 7. **Asking again.** If the total is over the user's budget or above ₹2,000, the first `place_order` is always refused
    with the reasons, and that refusal is recorded. Only a later call naming those reasons in `acknowledge` succeeds.
    A model therefore cannot pre-acknowledge on its first attempt.
@@ -59,7 +63,9 @@ Genie is an ordinary MCP client. It has no private route to the database, so it 
 - **Location.** Users pick a city. Without coordinates they are placed at the average position of that city's restaurants.
 - **Order status** PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED is calculated from the time since the
   order was placed. No background worker, and a restart loses nothing. Cancelling works only in PLACED or ACCEPTED.
-- **Genie** asks one question when a request is ambiguous, says so when something is unavailable and offers the closest
+- **Ask or act.** For each new request Genie first records what it understood and what is missing. Code asks one question if
+  something essential is missing. This record is shown in the trace and checked by the evals.
+- **Genie** says so when something is unavailable and offers the closest
   safe option, and never swaps quietly. Its code refuses to call `place_order` unless the user's latest message is a yes
   to a preview they have been shown.
 - **Test token.** `POST /api/eval/token` makes a fresh user per call. It is public by contract, so it can only create
