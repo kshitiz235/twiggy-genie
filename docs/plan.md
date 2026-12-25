@@ -20,7 +20,7 @@ Genie connects to `/mcp` as an ordinary client.
   and returns `{"token": "..."}` for a fresh user.
 - Keep dataset ids. Ask again above ₹2,000. Travel speed 20 km/h. Confirmation id lasts 10 minutes and works once.
 - `mcp` 2.x: the class is `mcp.server.MCPServer`, not `FastMCP`. `streamable_http_app` only trusts local hosts by
-  default, so production must pass `transport_security` with the public hostname.
+  default, so we pass `transport_security` without the Host check. Every request needs a token anyway.
 - No secrets in git. Commits are made when the work is done, never backdated.
 
 ## Review Focus
@@ -78,44 +78,44 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
 `why_blocked(user: User, dish: Dish) -> str | None`; `eta_minutes(prep: int, km: float) -> int`;
 `search(session, user, SearchFilters) -> SearchResults`; `menu(session, user, restaurant_id) -> Menu`; `ServiceError(code: str, message: str)`.
 
-- [ ] Rules tests: `normalise_allergens(["Milk", "nuts"]) == ["dairy", "peanut", "tree_nut"]`; veg user blocked from egg;
+- [x] Rules tests: `normalise_allergens(["Milk", "nuts"]) == ["dairy", "peanut", "tree_nut"]`; veg user blocked from egg;
   jain user blocked from a non-jain veg dish; eggetarian allowed egg and blocked from nonveg; user with "fish" blocked
   from every dish; empty allergens allowed
-- [ ] ETA test: `eta_minutes(10, 5) == 25`; `eta_minutes(10, 5.1) == 26`
-- [ ] Search tests: every filter (cuisine, veg, max price, min rating, max ETA, spice) holds for all results; closed
+- [x] ETA test: `eta_minutes(10, 5) == 25`; `eta_minutes(10, 5.1) == 26`
+- [x] Search tests: every filter (cuisine, veg, max price, min rating, max ETA, spice) holds for all results; closed
   restaurants are marked and never orderable; "bengaluru" and "Bangalore" both match; "Goa" errors and lists the cities
-- [ ] Auth tests: sign up, log in, wrong password 401, duplicate email 409, tampered or expired token 401; eval token
+- [x] Auth tests: sign up, log in, wrong password 401, duplicate email 409, tampered or expired token 401; eval token
   creates a different user each call and rejects an unknown diet with 422
-- [ ] Implement, PASS, commit
+- [x] Implement, PASS, commit
 
 ### Task 3: Cart (Thu)
 
 **Files:** Create `services/cart.py`. Test: `test_cart.py`
 
 **Interfaces:** Produces `add_item(session, user, dish_id: str, quantity: int = 1, mode: "add"|"set" = "add") -> CartView`
-(`set` with 0 removes), `view(session, user) -> CartView`, `cart_hash(cart, address) -> str`.
+(`set` with 0 removes), `view(session, user) -> CartView`, `load_items`, `lock_user`, `check_can_order`.
 
-- [ ] Tests: allergen and diet dishes refused with a reason; closed restaurant refused; second restaurant refused and the
+- [x] Tests: allergen and diet dishes refused with a reason; closed restaurant refused; second restaurant refused and the
   cart kept; `add` of 0, -1 or 51 refused and the cart unchanged; `set` changes the quantity; users never see each other's cart
-- [ ] Implement, PASS, commit
+- [x] Implement, PASS, commit
 
 ### Task 4: Orders (Thu)
 
 **Files:** Create `services/orders.py`. Test: `test_orders.py`
 
 **Interfaces:** Produces `preview(session, user) -> Preview`;
-`place(session, user, confirmation_id: str, acknowledge: list[str] = []) -> PlacedOrder`; `track(session, user, order_id)`;
+`place(session, user, confirmation_id: str, acknowledge: list[Reason] | None = None) -> PlaceResult`; `track(session, user, order_id)`;
 `cancel(session, user, order_id)`; `status_at(placed_at, now, cancelled_at) -> OrderStatus`.
 
-- [ ] Refusal tests: missing, made-up, expired, reused, or another user's id; cart changed after preview; allergen added to
+- [x] Refusal tests: missing, made-up, expired, reused, or another user's id; cart changed after preview; allergen added to
   the profile after preview; restaurant closed after preview
-- [ ] Ask-again tests: ₹2,001 is refused first even when `acknowledge=["above_2000"]` is sent, then succeeds on the second
+- [x] Ask-again tests: ₹2,001 is refused first even when `acknowledge=["above_2000"]` is sent, then succeeds on the second
   call; ₹2,000 exactly is not asked; over budget behaves the same with `"over_budget"`
-- [ ] Race test: two threads, one confirmation id, exactly one order. Claim it with a conditional
+- [x] Race test: two threads, one confirmation id, exactly one order. Claim it with a conditional
   `UPDATE ... WHERE used_at IS NULL` and check the row count
-- [ ] Safety-net test: inserting a second order with the same `confirmation_id` directly is refused by the database
-- [ ] Lifecycle tests: each status at its time boundary; cancel works in ACCEPTED and is refused in PREPARING
-- [ ] Implement, PASS, commit
+- [x] Safety-net test: inserting a second order with the same `confirmation_id` directly is refused by the database
+- [x] Lifecycle tests: each status at its time boundary; cancel works in ACCEPTED and is refused in PREPARING
+- [x] Implement, PASS, commit
 
 ### Task 5: MCP server and first deployment (Thu)
 
@@ -123,9 +123,9 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
 
 **Interfaces:** Consumes the services above. Produces the 8 tools with typed input and output schemas.
 
-- [ ] Tests through a real MCP client: exactly 8 tools, each with input and output schemas; no token gives 401; search,
+- [x] Tests through a real MCP client: exactly 8 tools, each with input and output schemas; no token gives 401; search,
   add, preview, place, track works end to end; no response contains any injected text
-- [ ] Implement, PASS, CI on SQLite and Postgres, commit
+- [x] Implement, PASS, CI on SQLite and Postgres, commit
 - [ ] Deploy; repeat the end-to-end check on the public URL; connect MCP Inspector and one desktop client
 
 ### Task 6: Genie (Fri)

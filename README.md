@@ -9,10 +9,10 @@ enforced in code. Built for India AI Open, Round 2.
 |---|---|
 | Database and dataset loader | Working |
 | Accounts and profile (M1) | API working; screens not started |
-| Commerce API (M2) | Search and menus in progress; carts and orders not started |
-| MCP server (M3) | Not started |
+| Commerce API (M2) | Working |
+| MCP server (M3) | Working locally, checked with MCP Inspector; not deployed yet |
 | Genie agent (M4) | Not started |
-| Guardrails (M5) | Started: injected restaurant text is removed on load |
+| Guardrails (M5) | Working in the API and MCP server |
 | Evals (M6) | Not started |
 
 Design: [docs/design.md](docs/design.md). Build plan: [docs/plan.md](docs/plan.md).
@@ -25,12 +25,26 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m app.seed
 .venv\Scripts\python -m pytest
-.venv\Scripts\python -m uvicorn app.main:app --reload
+.venv\Scripts\python -m uvicorn app.main:app --reload --port 8010
 ```
 
-Before the seed step, copy `.env.example` to `.env` and set `JWT_SECRET`. API docs: http://127.0.0.1:8000/docs
+Before the seed step, copy `.env.example` to `.env` and set `JWT_SECRET`. API docs: http://127.0.0.1:8010/docs
 
 This uses a local SQLite file. Set `DATABASE_URL` (see `.env.example`) to use Postgres.
+
+## Connect an MCP client
+
+1. Get a test token. Each call creates a new user with this profile (`diet` is `veg`, `jain`, `eggetarian` or `nonveg`):
+
+   ```powershell
+   Invoke-RestMethod http://127.0.0.1:8010/api/eval/token -Method Post -ContentType application/json -Body '{"diet": "veg", "allergens": ["peanut"], "city": "Bengaluru", "budget": 500}'
+   ```
+
+2. Connect over Streamable HTTP to `http://127.0.0.1:8010/mcp` with the header `Authorization: Bearer <token>`.
+
+Tools: `search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`,
+`cancel_order`. `place_order` needs the confirmation id from `preview_order`. Above ₹2,000 or over budget, its first call
+returns `needs_confirmation`; call it again with `acknowledge` once the user agrees.
 
 ## AI usage log
 
@@ -38,3 +52,4 @@ This uses a local SQLite file. Set `DATABASE_URL` (see `.env.example`) to use Po
 |---|---|---|
 | 23 Dec 2026 | Claude Code | Analysed the dataset, drafted the design and plan, wrote the database models, seed script and their tests |
 | 24 Dec 2026 | Claude Code | Drafted and compared a second design; wrote accounts, allergen rules, search and their tests |
+| 25 Dec 2026 | Claude Code | Wrote the cart, ordering, MCP server, Docker and CI files, and their tests |

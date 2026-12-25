@@ -50,7 +50,7 @@ Genie is an ordinary MCP client. It has no private route to the database, so it 
 6. **Confirmation id.** `preview_order` creates it. It is random, lasts 10 minutes, works once, and is bound to one
    user and one exact cart (a hash of its items, quantities, prices and address). Any cart change makes it invalid.
    `orders.confirmation_id` is also unique, so the database refuses a second order even if the code has a bug.
-7. **Asking again.** If the total is over the user's budget or above ₹2,000, the first `place_order` is always refused
+7. **Asking again.** If the total is over the user's budget or above ₹2,000, or the restaurant is in another city, the first `place_order` is always refused
    with the reasons, and that refusal is recorded. Only a later call naming those reasons in `acknowledge` succeeds.
    A model therefore cannot pre-acknowledge on its first attempt.
 8. **Restaurant text is data.** The raw description is stored but never leaves the database. Tools return a safe
@@ -73,7 +73,7 @@ Genie is an ordinary MCP client. It has no private route to the database, so it 
 
 ## Data model
 
-`cities`, `restaurants`, `dishes`, `users`, `carts` (one per user), `cart_items`, `order_previews`, `orders`,
+`cities`, `restaurants`, `dishes`, `users`, `cart_items` (a user's rows together are their cart), `order_previews`, `orders`,
 `order_items` (name and price copied at purchase, so later menu edits cannot rewrite history), `chat_messages`.
 Dataset ids (`R001`, `D0001`) are the primary keys, because the tests use them.
 

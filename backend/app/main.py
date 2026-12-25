@@ -4,9 +4,11 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
+from starlette.routing import Route
 
 from app.api import get_engine, router
 from app.config import settings
+from app.mcp_server import mcp, mcp_app
 from app.models import Base
 from app.seed import seed
 from app.services.errors import ServiceError
@@ -20,11 +22,13 @@ async def lifespan(_app: FastAPI):
     Base.metadata.create_all(get_engine())
     with Session(get_engine()) as session:
         seed(session, settings.data_dir)
-    yield
+    async with mcp.session_manager.run():
+        yield
 
 
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
 app.include_router(router)
+app.router.routes.append(Route("/mcp", endpoint=mcp_app))  # the SDK's own app answers /mcp
 
 
 @app.exception_handler(ServiceError)
