@@ -1,5 +1,7 @@
 """Database tables. Each class is one table and each attribute is one column."""
-from sqlalchemy import JSON, CheckConstraint, ForeignKey
+from datetime import UTC, datetime
+
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -57,3 +59,26 @@ class Dish(Base):
     rating: Mapped[float]
 
     restaurant: Mapped[Restaurant] = relationship(back_populates="dishes")
+
+
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("diet IN ('veg', 'jain', 'eggetarian', 'nonveg')", name="valid_diet"),
+        CheckConstraint("budget > 0", name="positive_budget"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str | None] = mapped_column(unique=True)  # empty for automated test users
+    password_hash: Mapped[str | None]
+    name: Mapped[str]
+    diet: Mapped[str]
+    allergens: Mapped[list[str]] = mapped_column(JSON)
+    city_name: Mapped[str] = mapped_column(ForeignKey("cities.name"))
+    address: Mapped[str]
+    lat: Mapped[float]
+    lng: Mapped[float]
+    budget: Mapped[int | None]  # rupees per order; empty means no limit
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )

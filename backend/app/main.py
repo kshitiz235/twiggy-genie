@@ -1,0 +1,38 @@
+"""Starts the web application."""
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.orm import Session
+
+from app.api import get_engine, router
+from app.config import settings
+from app.models import Base
+from app.seed import seed
+from app.services.errors import ServiceError
+
+STATUS_CODES = {"not_logged_in": 401, "bad_login": 401, "not_found": 404, "email_taken": 409}
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Runs once at startup: make the tables and load the dataset if they are missing."""
+    Base.metadata.create_all(get_engine())
+    with Session(get_engine()) as session:
+        seed(session, settings.data_dir)
+    yield
+
+
+app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
+app.include_router(router)
+
+
+@app.exception_handler(ServiceError)
+def show_service_error(_request: Request, error: ServiceError) -> JSONResponse:
+    status = STATUS_CODES.get(error.code, 422)
+    return JSONResponse({"error": {"code": error.code, "message": error.message}}, status_code=status)
+
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}

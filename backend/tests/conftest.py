@@ -2,12 +2,18 @@
 import os
 from pathlib import Path
 
+os.environ["JWT_SECRET"] = "test-only-secret-that-is-long-enough"  # before app.config is imported
+
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
+from app.api import get_session
 from app.db import make_engine
+from app.main import app
 from app.models import Base
 from app.seed import seed
+from app.services import profile
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
@@ -32,3 +38,20 @@ def session(engine):
         with Session(connection, join_transaction_mode="create_savepoint") as session:
             yield session
         transaction.rollback()
+
+
+@pytest.fixture
+def client(session):
+    """Calls the real API, using the test's own session."""
+    app.dependency_overrides[get_session] = lambda: session
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def make_user(session):
+    def make(diet="nonveg", allergens=(), city="Bengaluru", budget=None):
+        details = profile.ProfileInput(diet=diet, allergens=list(allergens), city=city, budget=budget)
+        return profile.create_user(session, details)
+
+    return make
