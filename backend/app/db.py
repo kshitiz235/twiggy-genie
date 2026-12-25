@@ -16,7 +16,7 @@ def make_engine(url: str) -> Engine:
 
 
 def _make_sqlite_behave_like_postgres(engine: Engine) -> None:
-    """SQLite ignores foreign keys and starts transactions late unless told otherwise."""
+    """SQLite ignores foreign keys and has no row locks, so we run one transaction at a time."""
 
     @event.listens_for(engine, "connect")
     def on_connect(connection, _record):
@@ -25,4 +25,4 @@ def _make_sqlite_behave_like_postgres(engine: Engine) -> None:
 
     @event.listens_for(engine, "begin")
     def on_begin(connection):
-        connection.exec_driver_sql("BEGIN")
+        connection.exec_driver_sql("BEGIN IMMEDIATE")

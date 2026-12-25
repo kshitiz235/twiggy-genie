@@ -13,7 +13,7 @@ from app.config import settings
 from app.db import make_engine
 from app.models import User
 from app.security import create_token, read_token
-from app.services import catalog, profile
+from app.services import cart, catalog, orders, profile
 from app.services.errors import ServiceError
 
 router = APIRouter(prefix="/api")
@@ -47,6 +47,17 @@ UserDep = Annotated[User, Depends(current_user)]
 class LoginInput(BaseModel):
     email: str
     password: str
+
+
+class CartItemInput(BaseModel):
+    dish_id: str
+    quantity: int = 1
+    mode: cart.Mode = "add"
+
+
+class PlaceOrderInput(BaseModel):
+    confirmation_id: str
+    acknowledge: list[orders.Reason] = []
 
 
 class TokenOutput(BaseModel):
@@ -121,3 +132,41 @@ def search_restaurants(
 @router.get("/restaurants/{restaurant_id}/menu")
 def restaurant_menu(restaurant_id: str, user: UserDep, session: SessionDep) -> catalog.Menu:
     return catalog.menu(session, user, restaurant_id)
+
+
+@router.get("/cart")
+def view_cart(user: UserDep, session: SessionDep) -> cart.CartView:
+    return cart.view(session, user)
+
+
+@router.post("/cart/items")
+def change_cart(item: CartItemInput, user: UserDep, session: SessionDep) -> cart.CartView:
+    result = cart.add_item(session, user, item.dish_id, item.quantity, item.mode)
+    session.commit()
+    return result
+
+
+@router.post("/orders/preview")
+def preview_order(user: UserDep, session: SessionDep) -> orders.Preview:
+    result = orders.preview(session, user)
+    session.commit()
+    return result
+
+
+@router.post("/orders")
+def place_order(details: PlaceOrderInput, user: UserDep, session: SessionDep) -> orders.PlaceResult:
+    result = orders.place(session, user, details.confirmation_id, details.acknowledge)
+    session.commit()
+    return result
+
+
+@router.get("/orders/{order_id}")
+def track_order(order_id: str, user: UserDep, session: SessionDep) -> orders.OrderView:
+    return orders.track(session, user, order_id)
+
+
+@router.post("/orders/{order_id}/cancel")
+def cancel_order(order_id: str, user: UserDep, session: SessionDep) -> orders.OrderView:
+    result = orders.cancel(session, user, order_id)
+    session.commit()
+    return result

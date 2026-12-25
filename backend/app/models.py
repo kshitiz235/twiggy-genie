@@ -1,12 +1,24 @@
 """Database tables. Each class is one table and each attribute is one column."""
 from datetime import UTC, datetime
 
-from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey
+from sqlalchemy import JSON, CheckConstraint, DateTime, ForeignKey, TypeDecorator
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
 class Base(DeclarativeBase):
     pass
+
+
+class UtcDateTime(TypeDecorator):
+    """A date and time in UTC. SQLite forgets the time zone, so we put it back when reading."""
+
+    impl = DateTime(timezone=True)
+    cache_ok = True
+
+    def process_result_value(self, value, dialect):
+        if value is not None and value.tzinfo is None:
+            return value.replace(tzinfo=UTC)
+        return value
 
 
 class City(Base):
@@ -79,6 +91,60 @@ class User(Base):
     lat: Mapped[float]
     lng: Mapped[float]
     budget: Mapped[int | None]  # rupees per order; empty means no limit
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), default=lambda: datetime.now(UTC)
-    )
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=lambda: datetime.now(UTC))
+
+
+class CartItem(Base):
+    """One dish in one user's cart. A user's rows together are their cart."""
+
+    __tablename__ = "cart_items"
+    __table_args__ = (CheckConstraint("quantity BETWEEN 1 AND 50", name="valid_cart_quantity"),)
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), primary_key=True)
+    quantity: Mapped[int]
+
+    dish: Mapped[Dish] = relationship()
+
+
+class OrderPreview(Base):
+    """A confirmation id: permission to place one exact cart, once, for a short time."""
+
+    __tablename__ = "order_previews"
+
+    id: Mapped[str] = mapped_column(primary_key=True)  # the confirmation id
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    cart_hash: Mapped[str]
+    asked_reasons: Mapped[list[str]] = mapped_column(JSON, default=list)  # what we have asked again about
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    used_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id: Mapped[str] = mapped_column(primary_key=True)
+    # Unique: even if our code has a bug, the database refuses a second order for one confirmation.
+    confirmation_id: Mapped[str] = mapped_column(ForeignKey("order_previews.id"), unique=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"))
+    total: Mapped[int]
+    eta_minutes: Mapped[int]
+    delivery_address: Mapped[str]
+    placed_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    cancelled_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+    restaurant: Mapped[Restaurant] = relationship()
+    items: Mapped[list["OrderItem"]] = relationship(order_by="OrderItem.dish_id")
+
+
+class OrderItem(Base):
+    """Name and price are copied, so a later menu change cannot rewrite an old order."""
+
+    __tablename__ = "order_items"
+
+    order_id: Mapped[str] = mapped_column(ForeignKey("orders.id"), primary_key=True)
+    dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), primary_key=True)
+    name: Mapped[str]
+    unit_price: Mapped[int]
+    quantity: Mapped[int]
