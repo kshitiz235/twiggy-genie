@@ -160,6 +160,14 @@ def place_order(details: PlaceOrderInput, user: UserDep, session: SessionDep) ->
     return result
 
 
+@router.get("/orders/latest")
+def latest_order(user: UserDep, session: SessionDep) -> orders.OrderView | None:
+    try:
+        return orders.track(session, user)
+    except ServiceError:
+        return None  # no orders yet
+
+
 @router.get("/orders/{order_id}")
 def track_order(order_id: str, user: UserDep, session: SessionDep) -> orders.OrderView:
     return orders.track(session, user, order_id)

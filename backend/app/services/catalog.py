@@ -12,6 +12,15 @@ from app.services.travel import distance_km, eta_minutes
 
 DISHES_PER_RESTAURANT = 5
 
+# Words people and AI models use to describe food, which never appear in a dish's name.
+SPICY_WORDS = {"spicy", "hot", "teekha", "tikha"}
+MILD_WORDS = {"mild"}
+VEG_WORDS = {"veg", "vegetarian"}
+IGNORED_WORDS = {
+    "a", "an", "and", "any", "best", "breakfast", "dinner", "dish", "dishe", "food", "for", "good", "light", "lunch",
+    "me", "meal", "nice", "non", "nonveg", "order", "please", "snack", "some", "something", "tasty", "the", "with",
+}  # fmt: skip
+
 
 class SearchFilters(BaseModel):
     query: str | None = Field(
@@ -19,6 +28,7 @@ class SearchFilters(BaseModel):
     )
     cuisine: str | None = Field(default=None, max_length=50)
     veg_only: bool = False
+    jain_only: bool = False
     max_price: int | None = Field(default=None, gt=0, description="Highest price of one dish, in rupees")
     min_rating: float | None = Field(default=None, ge=0, le=5, description="Lowest restaurant rating")
     max_eta_minutes: int | None = Field(default=None, gt=0)
@@ -72,6 +82,7 @@ class SearchResults(BaseModel):
     hidden_by_profile: int = Field(description="Matching dishes left out for the user's allergies or diet")
     hidden_reasons: list[str] = Field(description="A few examples of why")
     closed_restaurants: list[ClosedRestaurant] = Field(description="Had a match, but are closed")
+    hint: str | None = Field(default=None, description="What to try when nothing was found")
 
 
 class Menu(BaseModel):
@@ -81,6 +92,7 @@ class Menu(BaseModel):
 
 def search(session: Session, user: User, filters: SearchFilters) -> SearchResults:
     """Open restaurants in the user's city, each with its matching dishes that are safe for them."""
+    filters = _read_describing_words(filters)
     dishes = session.scalars(
         select(Dish)
         .join(Dish.restaurant)
@@ -118,7 +130,32 @@ def search(session: Session, user: User, filters: SearchFilters) -> SearchResult
         hidden_by_profile=len(reasons),
         hidden_reasons=list(dict.fromkeys(reasons))[:3],
         closed_restaurants=sorted(closed.values(), key=lambda r: r.id),
+        hint=None if best_first else NOTHING_FOUND,
     )
+
+
+NOTHING_FOUND = (
+    "Nothing available matches every filter. The query only matches words in dish, restaurant and cuisine names. "
+    "Try again with a shorter query or none, or relax one filter, and tell the user what you relaxed."
+)
+
+
+def _read_describing_words(filters: SearchFilters) -> SearchFilters:
+    """Turn words such as "spicy" or "veg" in the query into filters. Filters given explicitly win."""
+    if not filters.query:
+        return filters
+    words = _words(filters.query)
+    changes: dict = {}
+    if words & SPICY_WORDS and filters.min_spice is None:
+        changes["min_spice"] = 3
+    if words & MILD_WORDS and filters.max_spice is None:
+        changes["max_spice"] = 1
+    if words & VEG_WORDS and not words & {"non", "nonveg"}:
+        changes["veg_only"] = True
+    if "jain" in words:
+        changes["jain_only"] = True
+    names = words - SPICY_WORDS - MILD_WORDS - VEG_WORDS - IGNORED_WORDS - {"jain"}
+    return filters.model_copy(update={**changes, "query": " ".join(sorted(names)) or None})
 
 
 def menu(session: Session, user: User, restaurant_id: str) -> Menu:
@@ -141,6 +178,7 @@ def _matches(dish: DishResult, restaurant: Restaurant, f: SearchFilters) -> bool
     return (
         (f.cuisine is None or restaurant.cuisine.lower() == f.cuisine.strip().lower())
         and (not f.veg_only or dish.veg_type == "veg")
+        and (not f.jain_only or (dish.veg_type == "veg" and dish.jain_friendly))
         and (f.max_price is None or dish.price <= f.max_price)
         and (f.min_rating is None or restaurant.rating >= f.min_rating)
         and (f.max_eta_minutes is None or dish.eta_minutes <= f.max_eta_minutes)

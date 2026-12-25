@@ -134,11 +134,11 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
 
 **Interfaces:** Produces `POST /api/chat`, streaming events `text`, `tool_call`, `tool_result`, `cart`, `order_status`, `done`.
 
-- [ ] Ask-or-act tests: "something nice" and "make it two" with an empty cart record something missing and ask one question;
+- [x] Ask-or-act tests: "something nice" and "make it two" with an empty cart record something missing and ask one question;
   "a dessert under 150" records nothing missing and searches
-- [ ] Tests with a scripted fake model: `place_order` before a yes is blocked in code; "yes" with no preview shown is
+- [x] Tests with a scripted fake model: `place_order` before a yes is blocked in code; "yes" with no preview shown is
   blocked; "make it two" keeps the conversation; the loop stops after 12 tool calls
-- [ ] Build login, profile, chat with tool trace, live cart and order tracking; check at phone and desktop widths
+- [x] Build login, profile, chat with tool trace, live cart and order tracking; check at phone and desktop widths
 - [ ] Commit, deploy
 
 ### Task 7: Evals (Sat)

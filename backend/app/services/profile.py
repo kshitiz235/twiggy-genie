@@ -70,6 +70,9 @@ def update_profile(session: Session, user: User, details: ProfileInput) -> User:
 
 def _apply(session: Session, user: User, details: ProfileInput) -> None:
     city = find_city(session, details.city)
+    moved = user.city_name is not None and user.city_name != city.name
+    if moved and details.address == user.address:
+        raise ServiceError("address_needed", f"Your address is still in {user.city_name}. Give one in {city.name}.")
     user.diet = details.diet
     user.allergens = normalise_allergens(details.allergens)
     user.city_name = city.name

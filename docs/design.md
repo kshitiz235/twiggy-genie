@@ -35,7 +35,7 @@ B's ideas added: the unique confirmation id and the visible ask-or-act record.
      └───────► /api/* (REST) ───────────► services (all rules live here) ──► Postgres
 ```
 
-Genie is an ordinary MCP client. It has no private route to the database, so it cannot skip a rule.
+Genie is an ordinary MCP client. It changes carts and orders only through the MCP tools, so it cannot skip a rule.
 
 ## Rules, all enforced in the services
 
@@ -67,14 +67,14 @@ Genie is an ordinary MCP client. It has no private route to the database, so it 
   something essential is missing. This record is shown in the trace and checked by the evals.
 - **Genie** says so when something is unavailable and offers the closest
   safe option, and never swaps quietly. Its code refuses to call `place_order` unless the user's latest message is a yes
-  to a preview they have been shown.
+  to the preview shown just before it. Each yes allows one attempt.
 - **Test token.** `POST /api/eval/token` makes a fresh user per call. It is public by contract, so it can only create
   throwaway users and never reads or returns an existing one.
 
 ## Data model
 
 `cities`, `restaurants`, `dishes`, `users`, `cart_items` (a user's rows together are their cart), `order_previews`, `orders`,
-`order_items` (name and price copied at purchase, so later menu edits cannot rewrite history), `chat_messages`.
+`order_items` (name and price copied at purchase, so later menu edits cannot rewrite history), `conversations`.
 Dataset ids (`R001`, `D0001`) are the primary keys, because the tests use them.
 
 ## Stack

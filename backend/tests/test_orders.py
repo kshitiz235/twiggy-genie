@@ -232,9 +232,11 @@ def test_rest_routes_place_and_track(client):
     headers = {"Authorization": f"Bearer {token}"}
     assert client.post("/api/cart/items", json={"dish_id": "D0001"}, headers=headers).json()["total"] == 343
     assert client.get("/api/cart", headers=headers).json()["total"] == 343
+    assert client.get("/api/orders/latest", headers=headers).json() is None
     preview = client.post("/api/orders/preview", headers=headers).json()
     placed = client.post("/api/orders", json={"confirmation_id": preview["confirmation_id"]}, headers=headers).json()
     order_id = placed["order"]["order_id"]
     assert client.get(f"/api/orders/{order_id}", headers=headers).json()["status"] == "PLACED"
+    assert client.get("/api/orders/latest", headers=headers).json()["order_id"] == order_id
     assert client.post(f"/api/orders/{order_id}/cancel", headers=headers).json()["status"] == "CANCELLED"
     assert client.get("/api/orders/NOPE", headers=headers).status_code == 404

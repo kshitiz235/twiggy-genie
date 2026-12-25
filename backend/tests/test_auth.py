@@ -106,3 +106,12 @@ def test_eval_token_rejects_bad_profiles(client):
     response = client.post("/api/eval/token", json=EVAL_PROFILE | {"city": "Goa"})
     assert response.status_code == 422
     assert "Bengaluru" in response.json()["error"]["message"]
+
+
+def test_moving_city_needs_a_new_address(client):
+    """Otherwise food ordered in Pune would be sent to a street in Bengaluru."""
+    token = sign_up(client).json()["token"]
+    same = {"diet": "veg", "city": "Pune", "address": ACCOUNT["address"]}
+    assert client.put("/api/profile", json=same, headers=bearer(token)).status_code == 422
+    moved = client.put("/api/profile", json=same | {"address": ""}, headers=bearer(token)).json()
+    assert (moved["city"], moved["address"]) == ("Pune", "Pune city centre")

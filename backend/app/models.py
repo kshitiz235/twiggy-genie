@@ -148,3 +148,14 @@ class OrderItem(Base):
     name: Mapped[str]
     unit_price: Mapped[int]
     quantity: Mapped[int]
+
+
+class Conversation(Base):
+    """One user's current chat with Genie. Kept on the server, so a browser cannot fake a preview."""
+
+    __tablename__ = "conversations"
+
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    messages: Mapped[list[dict]] = mapped_column(JSON, default=list)
+    pending: Mapped[dict | None] = mapped_column(JSON)  # the preview that the next message may say yes to
+    asked_last: Mapped[bool] = mapped_column(default=False)  # was Genie's last reply a question?

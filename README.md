@@ -8,11 +8,12 @@ enforced in code. Built for India AI Open, Round 2.
 | Part | Status |
 |---|---|
 | Database and dataset loader | Working |
-| Accounts and profile (M1) | API working; screens not started |
+| Accounts and profile (M1) | Working |
 | Commerce API (M2) | Working |
 | MCP server (M3) | Working locally, checked with MCP Inspector; not deployed yet |
-| Genie agent (M4) | Not started |
-| Guardrails (M5) | Working in the API and MCP server |
+| Genie agent (M4) | Working locally; not yet measured with a hosted model |
+| Streaming, tool trace, order memory, live tracking (G1 to G3) | Working locally |
+| Guardrails (M5) | Working in the API, MCP server and Genie |
 | Evals (M6) | Not started |
 
 Design: [docs/design.md](docs/design.md). Build plan: [docs/plan.md](docs/plan.md).
@@ -28,7 +29,15 @@ python -m venv .venv
 .venv\Scripts\python -m uvicorn app.main:app --reload --port 8010
 ```
 
-Before the seed step, copy `.env.example` to `.env` and set `JWT_SECRET`. API docs: http://127.0.0.1:8010/docs
+To see the web page, build it first (needs Node 24), then open http://127.0.0.1:8010:
+
+```powershell
+cd frontend
+npm install
+npm run build
+```
+
+Before the seed step, copy `.env.example` to `.env` and set `JWT_SECRET` and `GEMINI_API_KEY`. API docs: http://127.0.0.1:8010/docs
 
 This uses a local SQLite file. Set `DATABASE_URL` (see `.env.example`) to use Postgres.
 
@@ -53,3 +62,4 @@ returns `needs_confirmation`; call it again with `acknowledge` once the user agr
 | 23 Dec 2026 | Claude Code | Analysed the dataset, drafted the design and plan, wrote the database models, seed script and their tests |
 | 24 Dec 2026 | Claude Code | Drafted and compared a second design; wrote accounts, allergen rules, search and their tests |
 | 25 Dec 2026 | Claude Code | Wrote the cart, ordering, MCP server, Docker and CI files, and their tests |
+| 25 Dec 2026 | Claude Code | Wrote the Genie agent, the web page and their tests |

@@ -3,17 +3,19 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from starlette.routing import Route
 
 from app.api import get_engine, router
-from app.config import settings
+from app.config import PROJECT_DIR, settings
+from app.genie.routes import router as genie_router
 from app.mcp_server import mcp, mcp_app
 from app.models import Base
 from app.seed import seed
 from app.services.errors import ServiceError
 
-STATUS_CODES = {"not_logged_in": 401, "bad_login": 401, "not_found": 404, "email_taken": 409}
+STATUS_CODES = {"not_logged_in": 401, "bad_login": 401, "not_found": 404, "email_taken": 409, "too_many_messages": 429}
 
 
 @asynccontextmanager
@@ -28,6 +30,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="Twiggy Commerce API", lifespan=lifespan)
 app.include_router(router)
+app.include_router(genie_router)
 app.router.routes.append(Route("/mcp", endpoint=mcp_app))  # the SDK's own app answers /mcp
 
 
@@ -40,3 +43,9 @@ def show_service_error(_request: Request, error: ServiceError) -> JSONResponse:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+# The built web page. Last, because it answers every address not matched above.
+FRONTEND = PROJECT_DIR / "frontend" / "dist"
+if FRONTEND.is_dir():
+    app.mount("/", StaticFiles(directory=FRONTEND, html=True))

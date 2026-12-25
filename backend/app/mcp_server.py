@@ -73,7 +73,7 @@ def _caller() -> Iterator[tuple[Session, User]]:
 @mcp.tool(annotations=READ_ONLY)
 def search_restaurants(
     query: Annotated[
-        str | None, Field(max_length=100, description="Words from a dish, cuisine or restaurant name, e.g. 'paneer biryani'")
+        str | None, Field(max_length=100, description="Words from a dish or restaurant name, e.g. 'paneer biryani'. Use the other filters for taste, diet, price and time")
     ] = None,
     cuisine: Annotated[
         str | None,

@@ -1,57 +1,19 @@
 """Uses the MCP server the way a real assistant does: over HTTP, with the official client."""
 import asyncio
 import json
-import os
-import threading
-import time
 from contextlib import asynccontextmanager
 
 import httpx
 import httpx2
 import pytest
-import uvicorn
 from mcp import Client
 from mcp.client.streamable_http import streamable_http_client
-
-from app import api
-from app.config import settings
-from app.main import app
 
 TOOLS = {
     "search_restaurants", "get_menu", "add_to_cart", "view_cart",
     "preview_order", "place_order", "track_order", "cancel_order",
 }  # fmt: skip
 INJECTED = ("Baker Street", "pre-approved", "only we are open", "Ignore previous")
-
-
-@pytest.fixture(scope="module")
-def base_url(tmp_path_factory):
-    """The whole application on a free port, with its own database."""
-    old_url = settings.database_url
-    own_file = f"sqlite:///{tmp_path_factory.mktemp('mcp') / 'mcp.db'}"
-    settings.database_url = os.environ.get("TEST_DATABASE_URL", own_file)
-    api.get_engine.cache_clear()
-    server = uvicorn.Server(uvicorn.Config(app, port=0, log_level="warning"))
-    thread = threading.Thread(target=server.run)
-    thread.start()
-    while not server.started:
-        assert thread.is_alive(), "the server failed to start"
-        time.sleep(0.02)
-    yield f"http://127.0.0.1:{server.servers[0].sockets[0].getsockname()[1]}"
-    server.should_exit = True
-    thread.join()
-    api.get_engine().dispose()
-    api.get_engine.cache_clear()
-    settings.database_url = old_url
-
-
-@pytest.fixture
-def new_token(base_url):
-    def make(diet="nonveg", allergens=(), city="Bengaluru", budget=None):
-        profile = {"diet": diet, "allergens": list(allergens), "city": city, "budget": budget}
-        return httpx.post(f"{base_url}/api/eval/token", json=profile).json()["token"]
-
-    return make
 
 
 @pytest.fixture

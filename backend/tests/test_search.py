@@ -109,3 +109,35 @@ def test_search_requires_a_login(client):
 
 def test_dish_ids_match_menu_owner(session, make_user):
     assert {session.get(Dish, d.id).restaurant_id for d in menu(session, make_user(), "R002").dishes} == {"R002"}
+
+
+def dishes_for(session, user, query, **filters):
+    found = search(session, user, SearchFilters(query=query, limit=50, **filters))
+    return [d for r in found.restaurants for d in r.dishes]
+
+
+def test_describing_words_become_filters(session, make_user):
+    """AI models write "spicy vegetarian food" as the query, but no dish has those words in its name."""
+    dishes = dishes_for(session, make_user(), "something spicy vegetarian")
+    assert dishes and all(d.spice_level >= 3 and d.veg_type == "veg" for d in dishes)
+    mild = dishes_for(session, make_user(), "mild paneer dishes")
+    assert mild and all(d.spice_level <= 1 and "Paneer" in d.name for d in mild)
+    jain = dishes_for(session, make_user(), "light jain lunch")
+    assert jain and all(d.jain_friendly and d.veg_type == "veg" for d in jain)
+
+
+@pytest.mark.parametrize("query", ["non-veg biryani", "nonveg biryani", "non veg biryani", "non vegetarian biryani"])
+def test_non_veg_is_not_read_as_veg(session, make_user, query):
+    types = {d.veg_type for d in dishes_for(session, make_user(city="Mumbai"), query)}
+    assert "nonveg" in types
+
+
+def test_an_explicit_filter_beats_a_word(session, make_user):
+    dishes = dishes_for(session, make_user(), "spicy", min_spice=5)
+    assert dishes and all(d.spice_level == 5 for d in dishes)
+
+
+def test_an_empty_result_says_what_to_try(session, make_user):
+    found = search(session, make_user(), SearchFilters(query="sushi"))
+    assert found.restaurants == [] and "name" in found.hint
+    assert search(session, make_user(), SearchFilters()).hint is None
