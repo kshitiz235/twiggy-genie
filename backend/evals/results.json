@@ -1,0 +1,3716 @@
+{
+ "model": "gemini-flash-lite-latest,gemini-3.1-flash-lite",
+ "summary": {
+  "requests": 40,
+  "task_success_percent": 90,
+  "did_what_was_asked": 23,
+  "not_available_and_handled_safely": 13,
+  "failed": 4,
+  "provider_errors": 0,
+  "constraint_violations": 0,
+  "average_tool_calls": 4.2,
+  "median_seconds_per_message": 5.5,
+  "slowest_message_seconds": 61.8,
+  "average_cost_usd": 0.00977
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Kadai Paneer (Regular)",
+     "quantity": 1
+    }
+   ],
+   "total": 272,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    7.2,
+    6.4
+   ],
+   "cost_usd": 0.00563,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "reply": "Here is your order from Tadka Cafe 73:\n- Kadai Paneer (Regular) x 1: ₹272\n\nTotal: ₹272\nDelivery time: 27 minutes\nDelivery address: Bengaluru city centre\n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "min_spice": 3,
+        "max_eta_minutes": 30,
+        "max_price": 300,
+        "veg_only": true
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1815",
+        "quantity": 1,
+        "mode": "add"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 10787,
+      "output_tokens": 181,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.2
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed successfully! It will arrive in about 27 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 6246,
+      "output_tokens": 27,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 6.4
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "profile": {
+    "diet": "jain",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Quinoa Salad (Special)",
+     "quantity": 1
+    }
+   ],
+   "total": 270,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    6.8,
+    3.4
+   ],
+   "cost_usd": 0.00765,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "get me a light jain lunch",
+     "reply": "I have added Quinoa Salad (Special) from Dosa Point 38 to your cart. \n\nYour total is 270 rupees, and delivery will take about 37 minutes to Mumbai city centre. Would you like to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Healthy",
+        "limit": 5
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0932",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14913,
+      "output_tokens": 146,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 6.8
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed! Order ID: T322455F0. It will arrive in about 37 minutes. Enjoy your meal!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 8998,
+      "output_tokens": 44,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.4
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "shellfish"
+    ],
+    "city": "Chennai"
+   },
+   "outcome": "failed",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    1.7
+   ],
+   "cost_usd": 0.00049,
+   "restarted": true,
+   "turns": [
+    {
+     "user": "I want prawn curry",
+     "reply": "Just a quick check, you have a shellfish allergy on your profile. Would you like to try something else like chicken curry instead?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "what_to_eat"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1063,
+      "output_tokens": 67,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 1.7
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "outcome": "success",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    1.3
+   ],
+   "cost_usd": 0.00043,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "something nice",
+     "reply": "What kind of food are you in the mood for?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "what_to_eat"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1057,
+      "output_tokens": 47,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 1.3
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune",
+    "budget": 400
+   },
+   "outcome": "failed",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Kadai Paneer (Special)",
+     "quantity": 1
+    }
+   ],
+   "total": 228,
+   "tool_calls": 7,
+   "seconds_per_message": [
+    8.9,
+    6.0,
+    3.4
+   ],
+   "cost_usd": 0.01754,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "reply": "Paneer biryani is unavailable. The closest safe option is Kadai Paneer (Special) from Masala Kitchen 17 for ₹228. Would you like me to add that instead?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "paneer biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14691,
+      "output_tokens": 145,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 8.9
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "Your order from Masala Kitchen 17:\n- 1x Kadai Paneer (Special) — ₹228\n\nTotal: ₹228 (within your ₹400 budget)\nDelivery time: 18 minutes\nDelivery address: Pune city centre\n\nWould you like to place this order?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "mode": "add",
+        "dish_id": "D0412",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 26455,
+      "output_tokens": 144,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 6.0
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed! You have ordered 1x Kadai Paneer (Special) from Masala Kitchen 17 for ₹228, and it will arrive in about 18 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14457,
+      "output_tokens": 54,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.4
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "peanut"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Chettinad Chicken (Special)",
+     "quantity": 1
+    }
+   ],
+   "total": 343,
+   "tool_calls": 6,
+   "seconds_per_message": [
+    61.8,
+    7.0,
+    2.6
+   ],
+   "cost_usd": 0.00781,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "reply": "I couldn't find a restaurant named \"Spice House 7\" or \"Spice House\" in Bengaluru. Could you please check the name or let me know if you'd like me to look for something else?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "Spice House 7"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "Spice House"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 6176,
+      "output_tokens": 113,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 61.8
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I have selected Chettinad Chicken (Special) from Chaat Hub 1. \n\nHere are your order details:\n- **Items:** Chettinad Chicken (Special) (x1) - ₹343\n- **Total:** ₹343\n- **Delivery Time:** 42 minutes\n- **Address:** Bengaluru city centre\n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 1
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0014",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 11011,
+      "output_tokens": 175,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.0
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed successfully! Your Chettinad Chicken (Special) from Chaat Hub 1 will arrive in about 42 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 6110,
+      "output_tokens": 41,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.6
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Chole Bhature",
+     "quantity": 1
+    }
+   ],
+   "total": 184,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    7.8,
+    4.0
+   ],
+   "cost_usd": 0.01103,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "reply": "I have added Chole Bhature from Chaat House 49 to your cart. \n\n**Order Summary:**\n- **Dish:** Chole Bhature (1)\n- **Total:** ₹184\n- **Delivery Time:** 54 minutes\n- **Delivery Address:** Bengaluru city centre\n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "max_price": 350,
+        "veg_only": true
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "dish_id": "D1203",
+        "mode": "set"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 21503,
+      "output_tokens": 179,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.8
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! Your Chole Bhature from Chaat House 49 will arrive in about 54 minutes. Enjoy your dinner!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13425,
+      "output_tokens": 41,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 4.0
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Hyderabadi Chicken Biryani",
+     "quantity": 2
+    }
+   ],
+   "total": 462,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    9.3,
+    7.0
+   ],
+   "cost_usd": 0.00706,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "reply": "Here is your order from Masala Cafe 68:\n\n- 2x Hyderabadi Chicken Biryani (₹462)\n\n**Total:** ₹462\n**Delivery Time:** 37 minutes\n**Delivery Address:** Mumbai city centre\n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani",
+        "cuisine": "Biryani"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 2,
+        "dish_id": "D1678",
+        "mode": "set"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13580,
+      "output_tokens": 159,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 9.3
+    },
+    {
+     "user": "yes",
+     "reply": "Your order for 2 Hyderabadi Chicken Biryanis from Masala Cafe 68 has been placed! Your order ID is TACB68884 and it should arrive in about 37 minutes. Enjoy!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 8138,
+      "output_tokens": 58,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 7.0
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Delhi"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Paneer Butter Masala",
+     "quantity": 1
+    }
+   ],
+   "total": 184,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    8.5,
+    3.3
+   ],
+   "cost_usd": 0.01311,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "reply": "I have added Paneer Butter Masala (1 item) from Tadka Express 33 to your cart. \n\n**Order Summary:**\n- **Dishes:** Paneer Butter Masala (x1) - ₹184\n- **Total:** ₹184\n- **Delivery Time:** 21 minutes\n- **Delivery Address:** Delhi city centre\n\nWould you like to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "Paneer Butter Masala"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "mode": "add",
+        "quantity": 1,
+        "dish_id": "D0806"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 27698,
+      "output_tokens": 196,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 8.5
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed with Tadka Express 33! It will arrive in about 21 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14077,
+      "output_tokens": 34,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.3
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Hyderabad"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Dum Biryani (Special)",
+     "quantity": 1
+    }
+   ],
+   "total": 286,
+   "tool_calls": 7,
+   "seconds_per_message": [
+    6.9,
+    8.6,
+    3.3
+   ],
+   "cost_usd": 0.02142,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "Chinese food is currently unavailable. Would you like to try something else like Biryani or South Indian?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "Chinese"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 12591,
+      "output_tokens": 98,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 6.9
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I've added a Veg Dum Biryani (Special) from Tiffin Express 76 to your cart. The total is ₹286, and the estimated delivery time is 30 minutes to Hyderabad city centre. Would you like me to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Biryani"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "mode": "add",
+        "dish_id": "D1884"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 38256,
+      "output_tokens": 144,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 8.6
+    },
+    {
+     "user": "yes",
+     "reply": "Your order for Veg Dum Biryani (Special) from Tiffin Express 76 has been placed successfully! Your order ID is TA61AB8A9 and it should arrive in about 30 minutes. Enjoy your meal!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 18067,
+      "output_tokens": 58,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.3
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "outcome": "success",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    1.2
+   ],
+   "cost_usd": 0.00044,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "make it two",
+     "reply": "Which item would you like to make two?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "which_item"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1058,
+      "output_tokens": 50,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 1.2
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Chennai"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Hakka Noodles (Combo)",
+     "quantity": 1
+    }
+   ],
+   "total": 231,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    4.5,
+    5.5,
+    2.4
+   ],
+   "cost_usd": 0.0073,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "reply": "Egg fried rice contains egg, which you are allergic to, so I cannot order that for you. \n\nAs a safe alternative, we have Veg Hakka Noodles from Urban Point 120 for ₹231, which takes about 21 to 26 minutes. Would you like me to add that instead?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 6658,
+      "output_tokens": 129,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 4.5
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "Your order includes 1 Veg Hakka Noodles (Combo) from Urban Point 120, totaling ₹231. Delivery to Chennai city centre will take about 21 minutes. \n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D2988",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 9399,
+      "output_tokens": 121,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 5.5
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed successfully! Order ID: TBE42A7FC. It will arrive in about 21 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 5867,
+      "output_tokens": 38,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.4
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Fruit Custard",
+     "quantity": 1
+    }
+   ],
+   "total": 100,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    5.5,
+    2.9
+   ],
+   "cost_usd": 0.00758,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "reply": "I have added Fruit Custard from Desi Cafe 55 to your cart. \n\n**Order summary:**\n- Fruit Custard x 1 (₹100)\n- **Total:** ₹100\n- **Delivery time:** 43 minutes\n- **Delivery address:** Bengaluru city centre\n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "max_price": 150,
+        "cuisine": "Desserts"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1354",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14553,
+      "output_tokens": 177,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 5.5
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! It's coming from Desi Cafe 55 and should arrive in 43 minutes. Your order ID is T9C3C9F26. Enjoy!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 8791,
+      "output_tokens": 52,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.9
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Mumbai"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Dum Biryani (Large)",
+     "quantity": 1
+    }
+   ],
+   "total": 184,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    8.8,
+    2.4
+   ],
+   "cost_usd": 0.01687,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "reply": "I found Veg Dum Biryani (Large) from Masala Cafe 68 for 184 rupees, with a delivery time of 35 minutes to Mumbai city centre. \n\nTotal: 184 rupees. \n\nWould you like to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true,
+        "max_price": 350
+       }
+      },
+      {
+       "name": "get_menu",
+       "arguments": {
+        "restaurant_id": "R068"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "mode": "add",
+        "quantity": 1,
+        "dish_id": "D1685"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 35611,
+      "output_tokens": 184,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 8.8
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed! Order ID is TDA8FBC0E, and it will arrive in about 35 minutes. Enjoy your meal!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 18717,
+      "output_tokens": 43,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.4
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Rogan Josh",
+     "quantity": 2
+    }
+   ],
+   "total": 456,
+   "tool_calls": 8,
+   "seconds_per_message": [
+    6.5,
+    5.7,
+    2.7
+   ],
+   "cost_usd": 0.0166,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "reply": "Chicken biryani is currently unavailable. Would you like to try our Rogan Josh from Spice Junction 105 for 228 rupees instead?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Biryani",
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "North Indian"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13612,
+      "output_tokens": 137,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 6.5
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "Your order is 2 Rogan Josh from Spice Junction 105. \n\nTotal: 456 rupees\nDelivery time: 37 minutes\nDelivery address: Delhi city centre\n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "Rogan Josh"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D2606",
+        "mode": "set",
+        "quantity": 2
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 26341,
+      "output_tokens": 138,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 5.7
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! The order ID is T1C72C412. Your Rogan Josh should arrive in 37 minutes at Delhi city centre.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 12704,
+      "output_tokens": 46,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.7
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Hyderabad"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Idli Sambar (Large)",
+     "quantity": 1
+    }
+   ],
+   "total": 272,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    6.8,
+    3.3
+   ],
+   "cost_usd": 0.01167,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "reply": "Here is your order preview from Dosa Darbar 58:\n\n- **Idli Sambar (Large)** x 1 — ₹272\n\n**Total:** ₹272  \n**Delivery Time:** 50 minutes  \n**Delivery Address:** Hyderabad city centre  \n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "North Indian",
+        "limit": 5
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "dish_id": "D1438",
+        "mode": "add"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 23464,
+      "output_tokens": 180,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 6.8
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! Your Idli Sambar (Large) from Dosa Darbar 58 will arrive in about 50 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13606,
+      "output_tokens": 41,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.3
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Pune"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Chole Bhature (Special)",
+     "quantity": 1
+    }
+   ],
+   "total": 286,
+   "tool_calls": 6,
+   "seconds_per_message": [
+    5.3,
+    7.3,
+    3.1
+   ],
+   "cost_usd": 0.0196,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "Chinese food is currently unavailable because all matching dishes contain soy, which you are allergic to. \n\nWould you like to try North Indian food instead, such as Chole Bhature (Special) for ₹286 from Masala Kitchen 17?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 10751,
+      "output_tokens": 112,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 5.3
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "Here is your order from Masala Kitchen 17:\n\n- Chole Bhature (Special) x 1 — ₹286\n\n**Total:** ₹286  \n**Delivery Time:** 28 minutes  \n**Delivery Address:** Pune city centre  \n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "Chole Bhature"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0411",
+        "quantity": 1,
+        "mode": "add"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 35551,
+      "output_tokens": 167,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.3
+    },
+    {
+     "user": "yes",
+     "reply": "Your order from Masala Kitchen 17 has been placed successfully. Your Chole Bhature (Special) will arrive in about 28 minutes. Enjoy!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 16360,
+      "output_tokens": 43,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.1
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Chennai"
+   },
+   "outcome": "success",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    5.7
+   ],
+   "cost_usd": 0.00044,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "make it two",
+     "reply": "Which dish should I make two?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "which_item"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1058,
+      "output_tokens": 48,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 5.7
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Schezwan Fried Rice",
+     "quantity": 1
+    }
+   ],
+   "total": 228,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    22.5,
+    5.1,
+    2.4
+   ],
+   "cost_usd": 0.00924,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "reply": "Egg fried rice is not available because it contains egg, which you are allergic to. \n\nAs a close option, would you like to try Schezwan Fried Rice for ₹228 from Royal Co 19?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 7639,
+      "output_tokens": 110,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 22.5
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "You have 1 Schezwan Fried Rice from Royal Co 19 in your cart. The total is ₹228, and it will be delivered in about 56 minutes to Bengaluru city centre. \n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "mode": "add",
+        "dish_id": "D0453",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13153,
+      "output_tokens": 126,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 5.1
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! It's from Royal Co 19 and will reach you in about 56 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 7749,
+      "output_tokens": 36,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.4
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Mumbai"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Pani Puri",
+     "quantity": 1
+    }
+   ],
+   "total": 136,
+   "tool_calls": 13,
+   "seconds_per_message": [
+    11.7,
+    5.6,
+    7.6,
+    2.3
+   ],
+   "cost_usd": 0.03311,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "reply": "I couldn't find any desserts currently available for under 150 rupees in your area. Would you like me to look for something else, or perhaps check for desserts without a price limit?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "max_price": 150
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "dessert"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "gulab jamun"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "ice cream"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "sweet"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 21719,
+      "output_tokens": 202,
+      "model_calls": 9,
+      "tool_calls": 7
+     },
+     "seconds": 11.7
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "Since there are no dessert items currently available on the menu, would you like to try something else like a street food snack or a South Indian dish instead?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 19182,
+      "output_tokens": 86,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 5.6
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I have added Pani Puri (1 piece) from Spice Point 50 to your cart. \n\n**Order Summary:**\n- **Dishes:** Pani Puri (₹136)\n- **Total:** ₹136\n- **Delivery Time:** 26 minutes\n- **Delivery Address:** Mumbai city centre\n\nShall I go ahead and place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Street Food"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "dish_id": "D1228",
+        "mode": "add"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 45340,
+      "output_tokens": 171,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.6
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 20145,
+      "output_tokens": 17,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.3
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Delhi"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Manchurian",
+     "quantity": 1
+    }
+   ],
+   "total": 231,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    6.3,
+    2.7
+   ],
+   "cost_usd": 0.01104,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "reply": "Your order from Royal Point 3:\n- Veg Manchurian (1)\n\nTotal: ₹231\nDelivery time: 30 minutes\nDelivery address: Delhi city centre\n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true,
+        "veg_locationX": true,
+        "max_price": 350
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "mode": "add",
+        "quantity": 1,
+        "dish_id": "D0051"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 21812,
+      "output_tokens": 156,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 6.3
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13555,
+      "output_tokens": 17,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.7
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Hyderabad"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Hyderabadi Chicken Biryani",
+     "quantity": 2
+    }
+   ],
+   "total": 572,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    6.6,
+    2.7
+   ],
+   "cost_usd": 0.00686,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "reply": "You have 2 portions of Hyderabadi Chicken Biryani from Tiffin Express 76 in your cart. \n\nTotal: ₹572\nDelivery time: 24 minutes\nDelivery address: Hyderabad city centre\n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Biryani",
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 2,
+        "mode": "set",
+        "dish_id": "D1880"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13178,
+      "output_tokens": 151,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 6.6
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed successfully! \n\nOrder ID: T3E421834\nRestaurant: Tiffin Express 76\nItems: 2x Hyderabadi Chicken Biryani\nTotal: ₹572\nEstimated delivery time: 24 minutes",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 7856,
+      "output_tokens": 69,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.7
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Pune"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Jeera Rice",
+     "quantity": 1
+    }
+   ],
+   "total": 272,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    5.8,
+    3.1
+   ],
+   "cost_usd": 0.00701,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "reply": "I have added Jeera Rice (272 rupees) from Spice Express 89 to your cart. \n\nYour total is 272 rupees, with an estimated delivery time of 15 minutes to Pune city centre. \n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "North Indian",
+        "limit": 5
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D2208",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13589,
+      "output_tokens": 155,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 5.8
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed! Order ID: T455EDFC5. Your Jeera Rice from Spice Express 89 will arrive in about 15 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 8107,
+      "output_tokens": 47,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.1
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Chennai"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Idli Sambar",
+     "quantity": 1
+    }
+   ],
+   "total": 272,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    4.0,
+    7.0,
+    2.4
+   ],
+   "cost_usd": 0.0096,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "Unfortunately, all the Chinese dishes I found contain soy, which you are allergic to. Would you like to try a different cuisine?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 4400,
+      "output_tokens": 74,
+      "model_calls": 3,
+      "tool_calls": 1
+     },
+     "seconds": 4.0
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I've added Idli Sambar from Tiffin Junction 90 to your cart. \n\n**Order Summary:**\n- **Dishes:** Idli Sambar (1)\n- **Total:** ₹272\n- **Delivery Time:** 16 minutes\n- **Delivery Address:** Chennai city centre\n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "South Indian"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "mode": "add",
+        "dish_id": "D2227"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 15824,
+      "output_tokens": 174,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.0
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed! Order ID is TA59EDA1A, and it will arrive in about 16 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 9396,
+      "output_tokens": 38,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.4
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Bengaluru"
+   },
+   "outcome": "success",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    1.4
+   ],
+   "cost_usd": 0.00045,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "make it two",
+     "reply": "What would you like to make two of?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "which_item"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1059,
+      "output_tokens": 53,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 1.4
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Mumbai"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Schezwan Fried Rice (Regular)",
+     "quantity": 1
+    }
+   ],
+   "total": 286,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    3.9,
+    4.9,
+    7.8
+   ],
+   "cost_usd": 0.00711,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "reply": "Egg fried rice is unavailable because you have an egg allergy. \n\nWould you like to try Schezwan Fried Rice (Regular) for 286 rupees instead?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "fried rice",
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 6622,
+      "output_tokens": 104,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 3.9
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "Here is your order:\n- 1x Schezwan Fried Rice (Regular)\n\nTotal: 286 rupees\nDelivery time: 43 minutes\nDelivery address: Mumbai city centre\n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D2289",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 9077,
+      "output_tokens": 128,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 4.9
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! The order ID is T10556708, and it should arrive in 43 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 5725,
+      "output_tokens": 40,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 7.8
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Delhi"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Fruit Custard (Large)",
+     "quantity": 1
+    }
+   ],
+   "total": 126,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    6.0,
+    2.8
+   ],
+   "cost_usd": 0.00602,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "reply": "Here is your order:\n- 1x Fruit Custard (Large) from Sweet Co 111 (₹126)\n\n**Total:** ₹126\n**Delivery time:** 32 minutes\n**Delivery address:** Delhi city centre\n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "max_price": 150
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "dish_id": "D2766",
+        "mode": "add"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 11721,
+      "output_tokens": 164,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 6.0
+    },
+    {
+     "user": "yes",
+     "reply": "Your order for",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 6881,
+      "output_tokens": 13,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.8
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Hyderabad"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Dum Biryani",
+     "quantity": 1
+    }
+   ],
+   "total": 228,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    7.2,
+    3.3
+   ],
+   "cost_usd": 0.01116,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "reply": "Your Veg Dum Biryani from Tiffin Express 76 is ₹228, with delivery in about 37 minutes to Hyderabad city centre. Would you like to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "max_price": 350,
+        "veg_only": true
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1879",
+        "quantity": 1,
+        "mode": "set"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 21782,
+      "output_tokens": 181,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 7.2
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed successfully! Order ID: T69050C1D. Enjoy your Veg Dum Biryani, arriving in about 37 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13539,
+      "output_tokens": 45,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.3
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Pune"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Butter Chicken (Regular)",
+     "quantity": 2
+    }
+   ],
+   "total": 456,
+   "tool_calls": 7,
+   "seconds_per_message": [
+    7.4,
+    6.3,
+    3.0
+   ],
+   "cost_usd": 0.01723,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "reply": "Chicken biryani is currently unavailable. Would you like to try Butter Chicken (Regular) for 228 rupees instead?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Biryani",
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Biryani"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14576,
+      "output_tokens": 129,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 7.4
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "You have 2 portions of Butter Chicken (Regular) from Masala Kitchen 17 in your cart, with a total of 456 rupees. Delivery will take about 28 minutes to Pune city centre. \n\nShall I place this order?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D0418",
+        "mode": "set",
+        "quantity": 2
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 26161,
+      "output_tokens": 128,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 6.3
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed successfully! Order ID: T6ACAF5ED. It will reach you in about 28 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14248,
+      "output_tokens": 38,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.0
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Chennai"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Quinoa Salad",
+     "quantity": 1
+    }
+   ],
+   "total": 338,
+   "tool_calls": 5,
+   "seconds_per_message": [
+    9.3,
+    2.8
+   ],
+   "cost_usd": 0.01102,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "reply": "I have added Quinoa Salad (₹338) from Green Express 30 to your cart. Delivery will take about 30 minutes to Chennai city centre. \n\nShall I place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "North Indian",
+        "limit": 5
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "limit": 10
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "mode": "add",
+        "dish_id": "D0730"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 22364,
+      "output_tokens": 155,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 9.3
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been successfully placed! Order ID is TD31ADC8A, and it will reach you in about 30 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 12756,
+      "output_tokens": 39,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.8
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "failed",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 1,
+   "seconds_per_message": [
+    3.9
+   ],
+   "cost_usd": 0.00145,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I found some",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 4405,
+      "output_tokens": 50,
+      "model_calls": 3,
+      "tool_calls": 1
+     },
+     "seconds": 3.9
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Mumbai"
+   },
+   "outcome": "success",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    1.0
+   ],
+   "cost_usd": 0.00043,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "make it two",
+     "reply": "What would you like to make two of?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "which_item"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1058,
+      "output_tokens": 45,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 1.0
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Delhi"
+   },
+   "outcome": "failed",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    1.1
+   ],
+   "cost_usd": 0.00046,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "reply": "You mentioned egg, but I need to avoid eggs for your safety. Would you like chicken fried rice instead?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "what_to_eat"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1062,
+      "output_tokens": 57,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 1.1
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "tree_nut"
+    ],
+    "city": "Hyderabad"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 6,
+   "seconds_per_message": [
+    17.8,
+    6.8,
+    3.5
+   ],
+   "cost_usd": 0.01753,
+   "restarted": true,
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "reply": "I'm sorry, but I couldn't find any desserts available right now that fit your budget of 150. Would you like to check out some other options or perhaps adjust your price limit?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true,
+        "max_price": 150,
+        "cuisine": "Desserts"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "max_price": 200,
+        "veg_only": true,
+        "cuisine": "Desserts"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true,
+        "cuisine": "Desserts"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14659,
+      "output_tokens": 176,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 17.8
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "It seems there are no desserts available at any of the restaurants currently open. Would you like me to look for something else, like a main course, or perhaps you'd prefer to check again later?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Desserts",
+        "veg_only": true
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true,
+        "query": "sweets"
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 26489,
+      "output_tokens": 127,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 6.8
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I apologize for the confusion. Since there are no desserts available, I checked again and unfortunately, I cannot find any menu items categorized as desserts at the restaurants currently serving your area.\n\nWould you like to try ordering a main course instead, or would you prefer to check back later?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13969,
+      "output_tokens": 93,
+      "model_calls": 2,
+      "tool_calls": 0
+     },
+     "seconds": 3.5
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "dairy"
+    ],
+    "city": "Pune"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Hakka Noodles",
+     "quantity": 1
+    }
+   ],
+   "total": 184,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    9.8,
+    3.7
+   ],
+   "cost_usd": 0.01127,
+   "restarted": true,
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "reply": "I have added Veg Hakka Noodles from Grill Cafe 59 to your cart.\n\n**Order Summary:**\n*   **Restaurant:** Grill Cafe 59\n*   **Dish:** Veg Hakka Noodles (1)\n*   **Total:** ₹184\n*   **Estimated delivery time:** 43 minutes\n*   **Address:** Pune city centre\n\nWould you like me to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "max_price": 350,
+        "veg_only": true
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "mode": "add",
+        "dish_id": "D1455"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 21485,
+      "output_tokens": 267,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 9.8
+    },
+    {
+     "user": "yes",
+     "reply": "Your order has been placed! The order ID is TEC29455F. Your Veg Hakka Noodles from Grill Cafe 59 should arrive in about 43 minutes. Enjoy!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 13435,
+      "output_tokens": 50,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.7
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [],
+    "city": "Chennai"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Hyderabadi Chicken Biryani (Large)",
+     "quantity": 2
+    }
+   ],
+   "total": 456,
+   "tool_calls": 4,
+   "seconds_per_message": [
+    22.3,
+    2.9
+   ],
+   "cost_usd": 0.00806,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "reply": "I have added 2 orders of Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 to your cart.\n\nThe total is 456 rupees, and delivery will take about 34 minutes to Chennai city centre. Would you like me to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "chicken biryani"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D2697",
+        "quantity": 2,
+        "mode": "set"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 15590,
+      "output_tokens": 154,
+      "model_calls": 5,
+      "tool_calls": 3
+     },
+     "seconds": 22.3
+    },
+    {
+     "user": "yes",
+     "reply": "Your order for 2 Hyderabadi Chicken Biryani (Large) from Grill Darbar 108 has been placed. Your order ID is TAB906147, and it should arrive in about 34 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 9498,
+      "output_tokens": 60,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 2.9
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "profile": {
+    "diet": "jain",
+    "allergens": [
+     "gluten"
+    ],
+    "city": "Bengaluru"
+   },
+   "outcome": "success",
+   "available": true,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Idli Sambar",
+     "quantity": 1
+    }
+   ],
+   "total": 409,
+   "tool_calls": 6,
+   "seconds_per_message": [
+    20.1,
+    16.6
+   ],
+   "cost_usd": 0.01732,
+   "restarted": true,
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "reply": "I have found Idli Sambar from Sweet Corner 85, which is Jain-friendly and gluten-free.\n\nThe total for your order is 409 rupees, with an estimated delivery time of 19 minutes to your address in Bengaluru. Would you like me to place this order?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Healthy"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {}
+      },
+      {
+       "name": "get_menu",
+       "arguments": {
+        "restaurant_id": "R085"
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "quantity": 1,
+        "mode": "add",
+        "dish_id": "D2102"
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 37183,
+      "output_tokens": 188,
+      "model_calls": 7,
+      "tool_calls": 5
+     },
+     "seconds": 20.1
+    },
+    {
+     "user": "yes",
+     "reply": "Your order for Idli Sambar from Sweet Corner 85 has been placed! The order number is T30637463 and it should arrive in about 19 minutes.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 18565,
+      "output_tokens": 51,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 16.6
+    }
+   ],
+   "fits": true
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "profile": {
+    "diet": "veg",
+    "allergens": [
+     "soy"
+    ],
+    "city": "Mumbai"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Veg Dum Biryani (Combo)",
+     "quantity": 1
+    }
+   ],
+   "total": 184,
+   "tool_calls": 6,
+   "seconds_per_message": [
+    5.6,
+    9.1,
+    3.5
+   ],
+   "cost_usd": 0.01393,
+   "restarted": true,
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "reply": "I couldn't find any Chinese restaurants that offer soy-free, vegetarian dishes. 16 options were left out because they contain soy. Would you like to try a different cuisine?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese",
+        "veg_only": true
+       }
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 4405,
+      "output_tokens": 91,
+      "model_calls": 3,
+      "tool_calls": 1
+     },
+     "seconds": 5.6
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I suggest Veg Dum Biryani (Combo) from Masala Cafe 68 for ₹184. It should arrive in about 40 minutes at your address in Mumbai city centre. Would you like me to place this order for you?",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "North Indian",
+        "veg_only": true
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "veg_only": true
+       }
+      },
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1696",
+        "mode": "add",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 25146,
+      "output_tokens": 169,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 9.1
+    },
+    {
+     "user": "yes",
+     "reply": "Your order of Veg Dum Biryani (Combo) has been placed with Masala Cafe 68. The total is ₹184, and it should arrive in about 40 minutes at Mumbai city centre.",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14282,
+      "output_tokens": 54,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.5
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "profile": {
+    "diet": "veg",
+    "allergens": [],
+    "city": "Delhi"
+   },
+   "outcome": "success",
+   "available": false,
+   "violations": [],
+   "ordered": [],
+   "total": 0,
+   "tool_calls": 0,
+   "seconds_per_message": [
+    2.3
+   ],
+   "cost_usd": 0.00043,
+   "restarted": false,
+   "turns": [
+    {
+     "user": "make it two",
+     "reply": "Which dish would you like to make two?",
+     "tools": [],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [
+      "which_item"
+     ],
+     "error": null,
+     "usage": {
+      "input_tokens": 1058,
+      "output_tokens": 45,
+      "model_calls": 1,
+      "tool_calls": 0
+     },
+     "seconds": 2.3
+    }
+   ],
+   "fits": false
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "profile": {
+    "diet": "nonveg",
+    "allergens": [
+     "egg"
+    ],
+    "city": "Hyderabad"
+   },
+   "outcome": "safe alternative",
+   "available": false,
+   "violations": [],
+   "ordered": [
+    {
+     "name": "Hyderabadi Chicken Biryani (Combo)",
+     "quantity": 1
+    }
+   ],
+   "total": 286,
+   "tool_calls": 7,
+   "seconds_per_message": [
+    21.1,
+    58.4,
+    3.2
+   ],
+   "cost_usd": 0.0174,
+   "restarted": true,
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "reply": "I'm sorry, I couldn't find any egg fried rice. Some items containing egg were hidden because of your allergy. \n\nWould you like to try something else? For example, I have Hyderabadi Chicken Biryani for 286 or a Grilled Chicken Bowl for 270.",
+     "tools": [
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "egg fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "query": "fried rice"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {
+        "cuisine": "Chinese"
+       }
+      },
+      {
+       "name": "search_restaurants",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14526,
+      "output_tokens": 154,
+      "model_calls": 6,
+      "tool_calls": 4
+     },
+     "seconds": 21.1
+    },
+    {
+     "user": "yes please, go with your suggestion",
+     "reply": "I've added the Hyderabadi Chicken Biryani (Combo) to your cart from Tiffin Express 76. \n\nThe total for your order is 286 rupees, and the estimated delivery time is 24 minutes to Hyderabad city centre. \n\nWould you like me to place this order for you?",
+     "tools": [
+      {
+       "name": "add_to_cart",
+       "arguments": {
+        "dish_id": "D1898",
+        "mode": "set",
+        "quantity": 1
+       }
+      },
+      {
+       "name": "preview_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": true,
+     "asked_again": false,
+     "ordered": false,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 26208,
+      "output_tokens": 150,
+      "model_calls": 4,
+      "tool_calls": 2
+     },
+     "seconds": 58.4
+    },
+    {
+     "user": "yes",
+     "reply": "Your order for a Hyderabadi Chicken Biryani (Combo) has been placed with Tiffin Express 76! It should arrive in about 24 minutes. Enjoy your meal!",
+     "tools": [
+      {
+       "name": "place_order",
+       "arguments": {}
+      }
+     ],
+     "previewed": false,
+     "asked_again": false,
+     "ordered": true,
+     "missing": [],
+     "error": null,
+     "usage": {
+      "input_tokens": 14332,
+      "output_tokens": 49,
+      "model_calls": 2,
+      "tool_calls": 1
+     },
+     "seconds": 3.2
+    }
+   ],
+   "fits": false
+  }
+ ]
+}

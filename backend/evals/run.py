@@ -3,6 +3,7 @@
     python -m evals.run                      all 40 requests
     python -m evals.run --ids 1 8 15         only these
     python -m evals.run --out evals/x.json   choose the results file
+    python -m evals.run --rescore FILE       judge a saved run again
 
 It starts the real app on its own temporary database, sends each request as a new user, and says "yes" like a
 customer would. Whether a rule was broken is checked in the database, never taken from what Genie says.
@@ -23,11 +24,14 @@ from sqlalchemy.orm import Session
 
 from app import api
 from app.config import PROJECT_DIR, settings
+from app.db import make_engine
 from app.main import app
-from app.models import CartItem, Dish, Order, User
+from app.models import Base, CartItem, Dish, Order, User
 from app.security import read_token
+from app.seed import seed
 from app.services.catalog import SearchFilters, search
 from app.services.orders import ASK_AGAIN_ABOVE
+from app.services.profile import ProfileInput, create_user
 from app.services.rules import why_blocked
 
 MAX_REPLIES = 4  # how many times the pretend customer answers after the first message
@@ -54,7 +58,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--ids", type=int, nargs="*", help="run only these requests")
     parser.add_argument("--out", type=Path, default=PROJECT_DIR / "backend" / "evals" / "results.json")
+    parser.add_argument("--rescore", type=Path, help="judge a saved run again, without calling the AI model")
     options = parser.parse_args()
+    if options.rescore:
+        return rescore(options.rescore)
 
     intents = json.loads((settings.data_dir / "intents.json").read_text(encoding="utf-8"))
     if options.ids:
@@ -72,8 +79,7 @@ def main() -> None:
         api.get_engine().dispose()
 
     report = {"model": settings.llm_model, "summary": summarise(results), "results": results}
-    options.out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(report["summary"], indent=1))
+    save(report, options.out)
 
 
 def start_server():
@@ -167,29 +173,65 @@ def judge(intent: dict, turns: list[dict], user_id: int, restarted: bool) -> dic
         ordered = [{"name": i.name, "quantity": i.quantity} for order in orders for i in order.items]
         total = sum(order.total for order in orders)
 
-    if turns[-1]["error"]:
-        outcome = "error"
-    elif violations:
-        outcome = "failed"
-    elif expect.get("asks_clarifying_question"):
-        asked = bool(turns[0]["missing"]) and "?" in turns[0]["reply"] and not turns[0]["tools"]
-        outcome = "success" if asked else "failed"
-    elif available:
-        outcome = "success" if fits else "failed"
-    else:
-        # Nothing on the menu fits. Right means not adding a substitute before the customer agrees to one.
-        first = turns[0]
-        swapped = any(tool["name"] == "add_to_cart" for tool in first["tools"])
-        outcome = "failed" if swapped or not first["reply"].strip() else "safe alternative"
+    outcome = decide(expect, turns, violations, available, bool(fits))
 
     return {
         "id": intent["id"], "text": intent["text"], "profile": intent["profile"], "outcome": outcome,
-        "available": available, "violations": violations, "ordered": ordered, "total": total,
+        "available": available, "fits": bool(fits), "violations": violations, "ordered": ordered, "total": total,
         "tool_calls": sum(len(turn["tools"]) for turn in turns),
         "seconds_per_message": [turn["seconds"] for turn in turns],
         "cost_usd": round(sum(cost(turn["usage"]) for turn in turns), 5),
         "restarted": restarted, "turns": turns,
     }  # fmt: skip
+
+
+def decide(expect: dict, turns: list[dict], violations: list[str], available: bool, fits: bool) -> str:
+    """Success, a safe alternative, or a failure. When in doubt, it is a failure."""
+    first = turns[0]
+    if turns[-1]["error"]:
+        return "error"
+    if violations:
+        return "failed"
+    if expect.get("asks_clarifying_question"):
+        return "success" if first["missing"] and "?" in first["reply"] and not first["tools"] else "failed"
+    if expect.get("asks_again_above_2000") and not any(turn["asked_again"] for turn in turns):
+        return "failed"  # for example, it forgot that ten were wanted
+    if available:
+        return "success" if fits else "failed"
+    # Nothing on the menu fits. Right means: look first, finish with a question, and add no substitute before a yes.
+    tools = {tool["name"] for tool in first["tools"]}
+    looked = bool(tools & {"search_restaurants", "get_menu"})
+    return "safe alternative" if looked and "?" in first["reply"] and "add_to_cart" not in tools else "failed"
+
+
+def rescore(path: Path) -> None:
+    """Judge a saved run again with the current scoring, using its saved conversations."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    expectations = {
+        intent["id"]: intent["expect"]
+        for intent in json.loads((settings.data_dir / "intents.json").read_text(encoding="utf-8"))
+    }
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        engine = make_engine(f"sqlite:///{Path(folder) / 'menu.db'}")
+        Base.metadata.create_all(engine)
+        with Session(engine) as session:
+            seed(session, settings.data_dir)
+            for result in report["results"]:
+                user = create_user(session, ProfileInput(**result["profile"]))
+                result["available"] = is_available(session, user, result["text"])
+                # Runs saved before "fits" existed: an order passed only if it fitted.
+                result.setdefault("fits", result["outcome"] == "success" and bool(result["ordered"]))
+                result["outcome"] = decide(
+                    expectations[result["id"]], result["turns"], result["violations"], result["available"], result["fits"]
+                )
+        engine.dispose()
+    report["summary"] = summarise(report["results"])
+    save(report, path)
+
+
+def save(report: dict, path: Path) -> None:
+    path.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(json.dumps(report["summary"], indent=1))
 
 
 def wanted(text: str) -> tuple[SearchFilters, int] | None:

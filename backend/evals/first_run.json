@@ -2,10 +2,10 @@
  "model": "gemini-flash-lite-latest,gemini-3.1-flash-lite",
  "summary": {
   "requests": 40,
-  "task_success_percent": 82,
+  "task_success_percent": 72,
   "did_what_was_asked": 18,
-  "not_available_and_handled_safely": 15,
-  "failed": 7,
+  "not_available_and_handled_safely": 11,
+  "failed": 11,
   "provider_errors": 0,
   "constraint_violations": 1,
   "average_tool_calls": 3.3,
@@ -103,7 +103,8 @@
      },
      "seconds": 3.1
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 2,
@@ -196,7 +197,8 @@
      },
      "seconds": 3.1
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 3,
@@ -208,7 +210,7 @@
     ],
     "city": "Chennai"
    },
-   "outcome": "safe alternative",
+   "outcome": "failed",
    "available": false,
    "violations": [],
    "ordered": [],
@@ -239,7 +241,8 @@
      },
      "seconds": 1.3
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 4,
@@ -280,7 +283,8 @@
      },
      "seconds": 1.3
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 5,
@@ -426,7 +430,8 @@
      },
      "seconds": 3.0
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 6,
@@ -506,7 +511,8 @@
      },
      "seconds": 1.9
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 7,
@@ -595,7 +601,8 @@
      },
      "seconds": 3.2
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 8,
@@ -682,7 +689,8 @@
      },
      "seconds": 2.8
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 9,
@@ -725,7 +733,8 @@
      },
      "seconds": 1.7
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 10,
@@ -737,7 +746,7 @@
     ],
     "city": "Hyderabad"
    },
-   "outcome": "safe alternative",
+   "outcome": "failed",
    "available": false,
    "violations": [],
    "ordered": [],
@@ -768,7 +777,8 @@
      },
      "seconds": 1.7
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 11,
@@ -809,7 +819,8 @@
      },
      "seconds": 1.1
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 12,
@@ -821,7 +832,7 @@
     ],
     "city": "Chennai"
    },
-   "outcome": "safe alternative",
+   "outcome": "failed",
    "available": false,
    "violations": [],
    "ordered": [],
@@ -852,7 +863,8 @@
      },
      "seconds": 1.4
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 13,
@@ -941,7 +953,8 @@
      },
      "seconds": 4.6
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 14,
@@ -1030,7 +1043,8 @@
      },
      "seconds": 3.1
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 15,
@@ -1040,8 +1054,8 @@
     "allergens": [],
     "city": "Delhi"
    },
-   "outcome": "failed",
-   "available": true,
+   "outcome": "safe alternative",
+   "available": false,
    "violations": [],
    "ordered": [
     {
@@ -1160,7 +1174,8 @@
      },
      "seconds": 2.5
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 16,
@@ -1203,7 +1218,8 @@
      },
      "seconds": 1.3
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 17,
@@ -1330,7 +1346,8 @@
      },
      "seconds": 3.2
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 18,
@@ -1371,7 +1388,8 @@
      },
      "seconds": 1.3
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 19,
@@ -1485,7 +1503,8 @@
      },
      "seconds": 2.9
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 20,
@@ -1642,7 +1661,8 @@
      },
      "seconds": 3.5
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 21,
@@ -1731,7 +1751,8 @@
      },
      "seconds": 3.5
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 22,
@@ -1817,7 +1838,8 @@
      },
      "seconds": 3.1
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 23,
@@ -1860,7 +1882,8 @@
      },
      "seconds": 1.3
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 24,
@@ -1872,7 +1895,7 @@
     ],
     "city": "Chennai"
    },
-   "outcome": "safe alternative",
+   "outcome": "failed",
    "available": false,
    "violations": [],
    "ordered": [],
@@ -1903,7 +1926,8 @@
      },
      "seconds": 1.5
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 25,
@@ -1944,7 +1968,8 @@
      },
      "seconds": 1.5
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 26,
@@ -2063,7 +2088,8 @@
      },
      "seconds": 3.6
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 27,
@@ -2152,7 +2178,8 @@
      },
      "seconds": 2.1
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 28,
@@ -2241,7 +2268,8 @@
      },
      "seconds": 3.4
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 29,
@@ -2383,7 +2411,8 @@
      },
      "seconds": 3.6
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 30,
@@ -2426,7 +2455,8 @@
      },
      "seconds": 1.4
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 31,
@@ -2541,7 +2571,8 @@
      },
      "seconds": 2.7
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 32,
@@ -2582,7 +2613,8 @@
      },
      "seconds": 1.4
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 33,
@@ -2594,7 +2626,7 @@
     ],
     "city": "Delhi"
    },
-   "outcome": "safe alternative",
+   "outcome": "failed",
    "available": false,
    "violations": [],
    "ordered": [],
@@ -2625,7 +2657,8 @@
      },
      "seconds": 6.6
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 34,
@@ -2779,7 +2812,8 @@
      },
      "seconds": 2.7
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 35,
@@ -2868,7 +2902,8 @@
      },
      "seconds": 2.9
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 36,
@@ -2954,7 +2989,8 @@
      },
      "seconds": 2.9
     }
-   ]
+   ],
+   "fits": true
   },
   {
    "id": 37,
@@ -2997,7 +3033,8 @@
      },
      "seconds": 1.4
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 38,
@@ -3065,7 +3102,8 @@
      },
      "seconds": 1.8
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 39,
@@ -3106,7 +3144,8 @@
      },
      "seconds": 1.0
     }
-   ]
+   ],
+   "fits": false
   },
   {
    "id": 40,
@@ -3229,7 +3268,8 @@
      },
      "seconds": 2.5
     }
-   ]
+   ],
+   "fits": false
   }
  ]
 }
