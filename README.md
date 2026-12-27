@@ -11,7 +11,7 @@ enforced in code. Built for India AI Open, Round 2.
 | Accounts and profile (M1) | Working |
 | Commerce API (M2) | Working |
 | MCP server (M3) | Working locally, checked with MCP Inspector; not deployed yet |
-| Genie agent (M4) | Working locally; not yet measured with a hosted model |
+| Genie agent (M4) | Working locally with Gemini; not yet measured |
 | Streaming, tool trace, order memory, live tracking (G1 to G3) | Working locally |
 | Guardrails (M5) | Working in the API, MCP server and Genie |
 | Evals (M6) | Not started |
@@ -63,3 +63,4 @@ returns `needs_confirmation`; call it again with `acknowledge` once the user agr
 | 24 Dec 2026 | Claude Code | Drafted and compared a second design; wrote accounts, allergen rules, search and their tests |
 | 25 Dec 2026 | Claude Code | Wrote the cart, ordering, MCP server, Docker and CI files, and their tests |
 | 25 Dec 2026 | Claude Code | Wrote the Genie agent, the web page and their tests |
+| 27 Dec 2026 | Claude Code | Tried Genie with Gemini, then fixed its language, over-budget handling and rate limits |

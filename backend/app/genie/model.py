@@ -84,10 +84,12 @@ class ReplyBuilder:
 
 
 class ChatModel:
-    def __init__(self, base_url: str, api_key: str, model: str, reasoning_effort: str | None = None):
+    def __init__(self, base_url: str, api_key: str, models: list[str], reasoning_effort: str | None = None):
+        """`models` are tried in order: providers limit each one separately, so a second is a useful backup."""
+        self._models = models
         self._url = f"{base_url.rstrip('/')}/chat/completions"
         self._headers = {"Authorization": f"Bearer {api_key}"}
-        self._options = {"model": model, "stream": True, "stream_options": {"include_usage": True}}
+        self._options = {"stream": True, "stream_options": {"include_usage": True}}
         if reasoning_effort:
             self._options["reasoning_effort"] = reasoning_effort
 
@@ -117,18 +119,21 @@ class ChatModel:
         yield builder.reply()
 
     async def _send(self, client: httpx.AsyncClient, body: dict) -> httpx.Response:
-        """Send the request, waiting and trying again if the provider is busy."""
+        """Send the request. If a model is busy try the next one, and if all are busy wait and try again."""
         for attempt in range(1, ATTEMPTS + 1):
-            request = client.build_request("POST", self._url, json=body, headers=self._headers)
-            response = await client.send(request, stream=True)
-            if response.status_code == 200:
-                return response
-            detail = (await response.aread()).decode(errors="replace")[:500]
-            await response.aclose()
-            if response.status_code not in RETRY_STATUSES:
-                raise ModelError("Genie's AI model refused the request.") from RuntimeError(
-                    f"{response.status_code}: {detail}"
+            for model in self._models:
+                request = client.build_request(
+                    "POST", self._url, json={**body, "model": model}, headers=self._headers
                 )
+                response = await client.send(request, stream=True)
+                if response.status_code == 200:
+                    return response
+                detail = (await response.aread()).decode(errors="replace")[:500]
+                await response.aclose()
+                if response.status_code not in RETRY_STATUSES:
+                    raise ModelError("Genie's AI model refused the request.") from RuntimeError(
+                        f"{model} {response.status_code}: {detail}"
+                    )
             if attempt < ATTEMPTS:
                 asked = response.headers.get("retry-after", "")
                 wait = float(asked) if asked.isdigit() else 2.0**attempt

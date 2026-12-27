@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     # Genie's AI model: any provider with an OpenAI-compatible API (Gemini, Groq, OpenRouter, Ollama).
     llm_api_key: str = Field(default="", validation_alias=AliasChoices("LLM_API_KEY", "GEMINI_API_KEY"))
     llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai"
-    llm_model: str = "gemini-flash-lite-latest"
+    llm_model: str = "gemini-flash-lite-latest,gemini-3.1-flash-lite"  # tried in order
     llm_reasoning_effort: str | None = None  # some models accept "none" or "low" to answer faster
 
     data_dir: Path = PROJECT_DIR / "data"

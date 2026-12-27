@@ -47,7 +47,7 @@ def get_model() -> ChatModel:
     if not settings.llm_api_key:
         raise ModelError("Genie's AI model is not set up yet.")
     return ChatModel(
-        settings.llm_base_url, settings.llm_api_key, settings.llm_model, settings.llm_reasoning_effort
+        settings.llm_base_url, settings.llm_api_key, [name.strip() for name in settings.llm_model.split(",")], settings.llm_reasoning_effort
     )
 
 

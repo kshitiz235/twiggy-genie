@@ -1,5 +1,11 @@
 """How streamed pieces from a real provider become one reply."""
-from app.genie.model import ReplyBuilder
+import asyncio
+import json
+
+import httpx
+
+from app.genie import model as model_module
+from app.genie.model import ChatModel, ModelError, ReplyBuilder
 
 
 def delta(**fields):
@@ -40,3 +46,46 @@ def test_token_counts_are_kept():
     builder = ReplyBuilder()
     builder.add({"choices": [], "usage": {"prompt_tokens": 10, "completion_tokens": 3}})
     assert (builder.reply().input_tokens, builder.reply().output_tokens) == (10, 3)
+
+
+def ask(monkeypatch, statuses: dict[str, int]) -> tuple[list[str], list]:
+    """Ask a pretend provider whose models answer with these statuses. Returns the models tried and the reply."""
+    tried = []
+
+    def provider(request):
+        name = json.loads(request.content)["model"]
+        tried.append(name)
+        return httpx.Response(statuses[name], text='data: {"choices": [{"delta": {"content": "hi"}}]}\n\ndata: [DONE]\n\n')
+
+    async def no_wait(seconds):
+        pass
+
+    real_client = httpx.AsyncClient
+    monkeypatch.setattr(model_module.httpx, "AsyncClient", lambda **_: real_client(transport=httpx.MockTransport(provider)))
+    monkeypatch.setattr(model_module.asyncio, "sleep", no_wait)
+
+    async def run():
+        return [part async for part in ChatModel("http://ai", "key", list(statuses)).stream([], [])]
+
+    try:
+        return tried, asyncio.run(run())
+    except ModelError as error:
+        return tried, [error]
+
+
+def test_a_busy_model_hands_over_to_the_next(monkeypatch):
+    tried, parts = ask(monkeypatch, {"first": 429, "second": 200})
+    assert tried == ["first", "second"]
+    assert parts[0] == "hi"
+
+
+def test_gives_up_politely_when_every_model_stays_busy(monkeypatch):
+    tried, parts = ask(monkeypatch, {"first": 429, "second": 503})
+    assert tried == ["first", "second"] * 3
+    assert "busy" in str(parts[0])
+
+
+def test_a_bad_key_is_not_retried(monkeypatch):
+    tried, parts = ask(monkeypatch, {"first": 401, "second": 200})
+    assert tried == ["first"]
+    assert isinstance(parts[0], ModelError)
