@@ -1,4 +1,4 @@
-"""Loads the Twiggy dataset. Safe to run again: rows that already exist are left alone.
+"""Loads the Twiggy dataset and the test logins. Safe to run again: rows that already exist are left alone.
 
 Run with:  python -m app.seed
 """
@@ -12,7 +12,17 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db import make_engine
-from app.models import Base, City, Dish, Restaurant
+from app.models import Base, City, Dish, Restaurant, User
+from app.services import profile
+
+# Public on purpose, so reviewers can log in. They are listed in the README and hold no real data.
+TEST_PASSWORD = "twiggy-demo-2026"
+TEST_LOGINS = [
+    {"email": "veg@twiggy.example", "name": "Veg Tester", "diet": "veg", "allergens": ["peanut"], "city": "Bengaluru",
+     "budget": 500},
+    {"email": "nonveg@twiggy.example", "name": "Nonveg Tester", "diet": "nonveg", "allergens": ["shellfish"],
+     "city": "Chennai"},
+]  # fmt: skip
 
 
 def safe_description(raw: str, cuisine: str, city: str) -> str:
@@ -33,6 +43,9 @@ def seed(session: Session, data_dir: Path) -> None:
     _add_missing(session, City, "name", _city_rows(restaurants))
     _add_missing(session, Restaurant, "id", [_restaurant_row(r) for r in restaurants])
     _add_missing(session, Dish, "id", dishes)
+    for login in TEST_LOGINS:
+        if session.scalar(select(User).where(User.email == login["email"])) is None:
+            profile.sign_up(session, profile.SignUpInput(**login, password=TEST_PASSWORD))
     session.commit()
 
 

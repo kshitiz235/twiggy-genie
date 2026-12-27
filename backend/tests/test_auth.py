@@ -2,6 +2,7 @@ from datetime import timedelta
 
 import pytest
 
+from app.seed import TEST_LOGINS, TEST_PASSWORD
 from app.models import User
 from app.security import create_token
 
@@ -115,3 +116,10 @@ def test_moving_city_needs_a_new_address(client):
     assert client.put("/api/profile", json=same, headers=bearer(token)).status_code == 422
     moved = client.put("/api/profile", json=same | {"address": ""}, headers=bearer(token)).json()
     assert (moved["city"], moved["address"]) == ("Pune", "Pune city centre")
+
+
+def test_the_test_logins_in_the_readme_work(client):
+    for login in TEST_LOGINS:
+        reply = client.post("/api/auth/login", json={"email": login["email"], "password": TEST_PASSWORD})
+        details = client.get("/api/profile", headers=bearer(reply.json()["token"])).json()
+        assert (details["diet"], details["allergens"]) == (login["diet"], login["allergens"])
