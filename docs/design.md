@@ -81,7 +81,7 @@ Dataset ids (`R001`, `D0001`) are the primary keys, because the tests use them.
 
 FastAPI, SQLAlchemy, Postgres in production, SQLite for fast local tests (CI also runs the suite on Postgres), the
 official Python MCP SDK, React with TypeScript. The model is reached through an OpenAI-compatible API, so Gemini, Groq
-and OpenRouter differ only by configuration. Hosting is Railway, assuming the account is still active.
+and OpenRouter differ only by configuration. Hosting is Render, with Postgres on Neon.
 
 ## Dataset notes
 
