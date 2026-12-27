@@ -145,9 +145,9 @@ Test: `test_auth.py`, `test_rules.py`, `test_search.py`
 
 **Files:** Create `backend/evals/run.py`. Output: `backend/evals/results.json` and a README table.
 
-- [ ] Run at least 25 of the 40 intents end to end; check violations against the database, not the model's words
-- [ ] Report task success, constraint violations, average tool calls, latency and cost; count "safe alternative" separately
-- [ ] Keep the first run's numbers; fix one real failure; record before and after
+- [x] Run at least 25 of the 40 intents end to end; check violations against the database, not the model's words
+- [x] Report task success, constraint violations, average tool calls, latency and cost; count "safe alternative" separately
+- [x] Keep the first run's numbers; fix one real failure; record before and after
 
 ### Task 8: Bonus and submission (Sat, Sun)
 
